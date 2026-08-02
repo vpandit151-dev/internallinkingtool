@@ -1,66 +1,138 @@
-# Internal Linking Engine
+# SEO Internal Linking & Audit Suite
 
-## What this is
-A free, AI-powered tool that crawls your website and suggests contextual internal links with anchor text. It also finds problems like orphan pages and irrelevant links.
+A complete, AI-powered website auditing tool that runs entirely in your browser. No coding required.
 
-## How to deploy (No coding needed)
+## Features
 
-### Step 1: Create a GitHub account
+### 1. Broken Link Detection
+- Checks every single link on your website
+- Finds 404 errors, server errors (500), timeouts, and unreachable URLs
+- Shows you the exact page and anchor text where the broken link lives
+
+### 2. Smart Link Suggestions
+- Uses AI (Sentence Transformers) to understand your page content
+- Finds semantically related pages that should be linked together
+- Suggests 3 natural anchor text options per link
+- Shows the exact paragraph where you should place the link
+- Gives each suggestion a priority score
+
+### 3. Orphan Page Finder
+- Detects pages with zero internal links pointing to them
+- Suggests the best 3 parent pages to link from
+
+### 4. Link Dilution Alert
+- Flags pages with 80+ outgoing links
+- Diluted link equity = weaker SEO signals
+
+### 5. Over-Optimized Anchor Text Detection
+- Finds exact-match keyword anchors used 3+ times
+- Warns about Penguin penalty risk
+- Suggests natural alternatives
+
+### 6. Meta Audit
+- Missing meta descriptions
+- Duplicate title tags across pages
+- Missing H1 tags
+- Canonical tag mismatches
+- Noindex pages wasting internal links
+
+### 7. Topic Clustering (Silo Mapping)
+- Automatically groups related pages into topic clusters using AI
+- Identifies the best "pillar page" for each cluster
+- Gives you a complete interlinking strategy per cluster
+
+### 8. Page Authority & Depth Metrics
+- Incoming link count per page
+- Outgoing link count per page
+- Click depth from homepage
+- Response time per page
+- Anchor text distribution analysis
+
+### 9. Export Suite
+- Link Suggestions CSV
+- SEO Issues CSV
+- Broken Links CSV
+- Page Metrics CSV
+- Anchor Text Distribution CSV
+- Combined Excel workbook with all sheets
+
+---
+
+## How to Deploy (No Coding Needed)
+
+### Step 1: Create GitHub Account
 1. Go to https://github.com/signup
-2. Enter your email, create a password, choose a username
-3. Click "Create account" and verify your email
+2. Enter email, password, username
+3. Verify your email
 
-### Step 2: Create a new repository
-1. Log into GitHub
-2. Click the green "New" button (or go to https://github.com/new)
-3. Repository name: `internal-link-tool`
-4. Make sure "Public" is selected
-5. Click "Create repository"
+### Step 2: Create Repository
+1. Go to https://github.com/new
+2. Repository name: `seo-link-audit-suite`
+3. Select **Public**
+4. Click **Create repository**
+5. Click **"uploading an existing file"**
+6. Drag and drop ALL 3 files from this folder
+7. Click **Commit changes**
 
-### Step 3: Upload the files
-1. Inside your new repository, click "uploading an existing file"
-2. Drag and drop ALL 3 files from this folder:
-   - `app.py`
-   - `requirements.txt`
-   - `README.md`
-3. Click "Commit changes"
-
-### Step 4: Deploy on Streamlit Cloud
+### Step 3: Deploy on Streamlit Cloud
 1. Go to https://streamlit.io/cloud
-2. Click "Sign in with GitHub" and authorize it
-3. Click "New app"
-4. Select your `internal-link-tool` repository
+2. Click **Sign in with GitHub**
+3. Click **New app**
+4. Repository: select `seo-link-audit-suite`
 5. Main file path: `app.py`
-6. Click "Deploy"
-7. Wait 3-5 minutes for the first build (it downloads the AI model)
+6. Click **Deploy**
+7. Wait 5-8 minutes for first build
+8. Your live URL appears — bookmark it!
 
-### Step 5: Use your tool
-1. Streamlit will give you a URL like: `https://internal-link-tool-abc123.streamlit.app`
-2. Open that URL in any browser
-3. Enter any website URL and click "Analyze"
-4. Wait 2-5 minutes for results
-5. Download CSV reports
+---
 
-## Important Notes
-- **First deployment takes 5-8 minutes** because it downloads a 150MB AI model
-- **Free tier limits:** The tool can crawl up to ~100 pages per analysis. For larger sites, the free server may run out of memory.
-- **The tool does not store data** — each analysis is temporary and disappears when you close the page.
-- **If the app sleeps:** Streamlit Cloud free apps go to sleep after 7 days of inactivity. Just visit the URL to wake it up (takes 30 seconds).
+## Free Tier Limits
+
+| Limit | Details |
+|-------|---------|
+| Max pages per crawl | ~100 (limited by free server memory) |
+| App sleep | Sleeps after 7 days of no visits (wake by visiting URL) |
+| First build | Takes 5-8 minutes (downloads 150MB AI model) |
+| Data storage | None — everything is temporary per session |
+
+---
 
 ## Troubleshooting
 
-**"Error: Could not crawl enough pages"**
-- Make sure you typed the full URL with https://
-- Try adding or removing www. (some sites redirect)
-- Check if the site blocks crawlers
+**"Could not crawl enough pages"**
+- Make sure URL starts with `https://`
+- Try with and without `www.`
+- Check if robots.txt blocks crawlers
 
-**App shows "Loading AI model" for a long time**
-- This is normal on first run. The model is ~150MB.
-- If it takes more than 10 minutes, refresh the page.
+**App crashes during analysis**
+- Reduce "Max pages" to 30
+- Some sites have very large pages that exhaust memory
 
-**Analysis stops halfway**
-- The free server has limited memory. Reduce "Max pages" to 30 and try again.
-- Some websites have very large pages that use too much memory.
+**"Loading AI model" takes forever**
+- Normal on first deploy. The model is ~150MB.
+- If stuck 10+ minutes, reboot from Streamlit dashboard
 
-## Support
-If you get stuck, check the Streamlit Cloud status at https://status.streamlit.io
+---
+
+## Pro Tips
+
+1. **Always fix broken links first** — they waste crawl budget
+2. **Fix orphan pages second** — invisible pages = wasted content
+3. **Sort suggestions by Priority Score** — tackle highest scores first
+4. **Use Topic Clusters** to plan your next 3 months of content
+5. **Download the Excel report** after every audit for your records
+
+---
+
+## Tech Stack (All Free & Open Source)
+
+- **Streamlit** — Web interface
+- **Sentence-Transformers** — AI content understanding
+- **scikit-learn** — Topic clustering
+- **BeautifulSoup** — HTML parsing
+- **httpx** — Fast HTTP crawling
+- **pandas** — Data processing
+
+---
+
+**Version:** 2.0 | **License:** MIT | **No data collection — 100% private**
