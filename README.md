@@ -1,64 +1,56 @@
-# SEO Internal Linking & Audit Suite
+# SEO Internal Linking & Audit Suite v3.0 (Modular)
 
-A complete, AI-powered website auditing tool that runs entirely in your browser. No coding required.
+A complete, AI-powered website auditing tool. **Now modular** — run only the tools you need.
+
+## What's New in v3.0
+
+### Modular Tool Selection
+Instead of running all features at once, you can now pick exactly what you need:
+
+- **Broken Links Only** (~1-3 min) — Just scan for 404s and broken URLs
+- **Link Opportunities Only** (~3-5 min) — Just get AI link suggestions with anchor text
+- **SEO Health Check** (~2-4 min) — Broken links + SEO audit + metrics
+- **Full Audit** (~5-8 min) — All modules together
+- **Custom** — Pick any combination of the 5 modules
+
+This saves time and server resources.
 
 ## Features
 
-### 1. Broken Link Detection
+### 1. Broken Link Checker
 - Checks every single link on your website
 - Finds 404 errors, server errors (500), timeouts, and unreachable URLs
-- Shows you the exact page and anchor text where the broken link lives
+- Shows exact source page and anchor text
 
 ### 2. Smart Link Suggestions
-- Uses AI (Sentence Transformers) to understand your page content
-- Finds semantically related pages that should be linked together
+- AI understands your page content
+- Finds semantically related pages to link
 - Suggests 3 natural anchor text options per link
-- Shows the exact paragraph where you should place the link
-- Gives each suggestion a priority score
+- Shows exact paragraph where to place the link
 
-### 3. Orphan Page Finder
-- Detects pages with zero internal links pointing to them
-- Suggests the best 3 parent pages to link from
-
-### 4. Link Dilution Alert
-- Flags pages with 80+ outgoing links
-- Diluted link equity = weaker SEO signals
-
-### 5. Over-Optimized Anchor Text Detection
-- Finds exact-match keyword anchors used 3+ times
-- Warns about Penguin penalty risk
-- Suggests natural alternatives
-
-### 6. Meta Audit
+### 3. SEO Issue Audit
+- Orphan pages (zero incoming links)
+- Link dilution (80+ outgoing links)
+- Over-optimized anchor text
 - Missing meta descriptions
-- Duplicate title tags across pages
+- Duplicate title tags
 - Missing H1 tags
-- Canonical tag mismatches
-- Noindex pages wasting internal links
+- Canonical mismatches
+- Slow pages
+- Irrelevant internal links
 
-### 7. Topic Clustering (Silo Mapping)
-- Automatically groups related pages into topic clusters using AI
-- Identifies the best "pillar page" for each cluster
-- Gives you a complete interlinking strategy per cluster
+### 4. Topic Cluster Mapper
+- AI groups pages into semantic clusters
+- Identifies best pillar page per cluster
+- Gives interlinking strategy per cluster
 
-### 8. Page Authority & Depth Metrics
-- Incoming link count per page
-- Outgoing link count per page
+### 5. Page Metrics & Authority
+- Incoming/outgoing link counts
 - Click depth from homepage
-- Response time per page
-- Anchor text distribution analysis
+- Response times
+- Anchor text distribution chart
 
-### 9. Export Suite
-- Link Suggestions CSV
-- SEO Issues CSV
-- Broken Links CSV
-- Page Metrics CSV
-- Anchor Text Distribution CSV
-- Combined Excel workbook with all sheets
-
----
-
-## How to Deploy (No Coding Needed)
+## How to Deploy
 
 ### Step 1: Create GitHub Account
 1. Go to https://github.com/signup
@@ -84,8 +76,6 @@ A complete, AI-powered website auditing tool that runs entirely in your browser.
 7. Wait 5-8 minutes for first build
 8. Your live URL appears — bookmark it!
 
----
-
 ## Free Tier Limits
 
 | Limit | Details |
@@ -94,8 +84,6 @@ A complete, AI-powered website auditing tool that runs entirely in your browser.
 | App sleep | Sleeps after 7 days of no visits (wake by visiting URL) |
 | First build | Takes 5-8 minutes (downloads 150MB AI model) |
 | Data storage | None — everything is temporary per session |
-
----
 
 ## Troubleshooting
 
@@ -112,19 +100,14 @@ A complete, AI-powered website auditing tool that runs entirely in your browser.
 - Normal on first deploy. The model is ~150MB.
 - If stuck 10+ minutes, reboot from Streamlit dashboard
 
----
-
 ## Pro Tips
 
-1. **Always fix broken links first** — they waste crawl budget
-2. **Fix orphan pages second** — invisible pages = wasted content
-3. **Sort suggestions by Priority Score** — tackle highest scores first
-4. **Use Topic Clusters** to plan your next 3 months of content
-5. **Download the Excel report** after every audit for your records
+1. **Start with "Broken Links Only"** for a quick 2-minute health check
+2. **Use "Link Opportunities Only"** when planning content updates
+3. **Run "Full Audit"** once a month for comprehensive reporting
+4. **Download CSVs after every run** — data is not saved between sessions
 
----
-
-## Tech Stack (All Free & Open Source)
+## Tech Stack
 
 - **Streamlit** — Web interface
 - **Sentence-Transformers** — AI content understanding
@@ -133,6 +116,4 @@ A complete, AI-powered website auditing tool that runs entirely in your browser.
 - **httpx** — Fast HTTP crawling
 - **pandas** — Data processing
 
----
-
-**Version:** 2.0 | **License:** MIT | **No data collection — 100% private**
+**Version:** 3.0 Modular | **License:** MIT | **100% private — no data stored**
