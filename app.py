@@ -852,15 +852,14 @@ if st.session_state.analyzing and st.session_state.results is None:
             if tools['silos']: total_steps += 1
             if tools['metrics']: total_steps += 1
 
-            current_step = 0
+            current_step = [0]  # Using list to avoid nonlocal issue
 
             def update_progress(msg):
-                nonlocal current_step
-                current_step += 1
-                pct = min(current_step / max(total_steps, 1), 1.0)
+                current_step[0] += 1
+                pct = min(current_step[0] / max(total_steps, 1), 1.0)
                 progress_bar.progress(pct)
-                status_text.text(f"Step {current_step}/{total_steps}: {msg[:70]}...")
-                logs.append(f"[{current_step}/{total_steps}] {msg}")
+                status_text.text(f"Step {current_step[0]}/{total_steps}: {msg[:70]}...")
+                logs.append(f"[{current_step[0]}/{total_steps}] {msg}")
                 log_box.code("\n".join(logs[-10:]), language="text")
 
             # STEP 1: ALWAYS CRAWL FIRST
